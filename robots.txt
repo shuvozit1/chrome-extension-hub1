@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://extension-hub.example/sitemap.xml

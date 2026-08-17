@@ -1,0 +1,32 @@
+project_id = "extension-hub"
+
+# Extension Hub local/deploy configuration used from Step 15 onward.
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[storage.buckets.extension-media]
+public = true
+file_size_limit = "5MiB"
+allowed_mime_types = ["image/png", "image/jpeg", "image/webp"]
+
+[storage.buckets.extension-quarantine]
+public = false
+file_size_limit = "50MiB"
+allowed_mime_types = ["image/png", "image/jpeg", "image/webp", "application/zip", "application/x-zip-compressed", "application/x-chrome-extension", "application/octet-stream"]
+
+[storage.buckets.extension-packages]
+public = false
+file_size_limit = "50MiB"
+# CRX uploads are frequently reported by browsers as octet-stream, so the
+# post-upload validate-upload Edge Function performs content-signature checks.
+allowed_mime_types = ["application/zip", "application/x-zip-compressed", "application/x-chrome-extension", "application/octet-stream"]
+
+[functions.download-extension]
+verify_jwt = false
+
+[functions.validate-upload]
+# The function verifies the Bearer token itself, checks the admin role, then
+# uses a server-only secret to inspect the stored object's signature.
+verify_jwt = false

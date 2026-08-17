@@ -1,0 +1,19 @@
+{
+  "name": "chrome-extension-hub1",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static Chrome extension catalog frontend with Supabase backend integration.",
+  "scripts": {
+    "check": "node scripts/production-check.mjs",
+    "seo": "node scripts/generate-seo.mjs",
+    "check:integration": "node scripts/integration-contract-check.mjs",
+    "verify": "npm run check && npm run check:integration && npm run check:search",
+    "prepare:production": "node scripts/prepare-production.mjs",
+    "check:search": "node scripts/search-filter-unit-check.mjs",
+    "build:public": "node scripts/build-public.mjs",
+    "check:public": "node scripts/public-surface-check.mjs",
+    "build": "npm run prepare:production && npm run build:public && npm run check:public",
+    "check:browser": "python3 tests/browser_integration.py",
+    "verify:deep": "npm run verify && npm run check:browser"
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Quick Notes icon">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ea580c"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
+  <rect width="128" height="128" rx="30" fill="url(#g)"/>
+  <circle cx="98" cy="30" r="20" fill="white" fill-opacity=".10"/>
+  <path d="M30 96C49 73 58 54 84 30" fill="none" stroke="white" stroke-opacity=".14" stroke-width="10" stroke-linecap="round"/>
+  <text x="64" y="81" text-anchor="middle" fill="white" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="700">N</text>
+</svg>

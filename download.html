@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex,follow">
+  <title>Confirm download — Extension Hub</title>
+  <link rel="icon" href="assets/icons/site-icon.svg" type="image/svg+xml">
+  <meta name="description" content="Review extension package details before starting a secure download.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="download-confirmation-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <noscript><div class="noscript-banner" role="alert">JavaScript is required to prepare secure downloads.</div></noscript>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Extension Hub home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.2 3.5h7.6a1.7 1.7 0 0 1 1.7 1.7v2.3h1.3a2.7 2.7 0 1 1 0 5.4h-1.3v5.9a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7v-1.9H4.8a2.7 2.7 0 1 1 0-5.4h1.7V5.2a1.7 1.7 0 0 1 1.7-1.7Z"/></svg></span>
+        <span class="brand-copy"><strong>Extension Hub</strong><small>Secure download</small></span>
+      </a>
+      <a class="button button-secondary button-small" href="index.html">Back to extensions</a>
+    </div>
+  </header>
+
+  <main class="download-confirmation-main" id="main-content" tabindex="-1">
+    <div class="container narrow-container">
+      <section class="download-confirmation-card" aria-labelledby="download-confirmation-title">
+        <span class="eyebrow">Download confirmation</span>
+        <div class="download-confirmation-identity">
+          <img id="download-confirmation-icon" class="download-confirmation-icon" src="assets/icons/placeholder.svg" alt="" width="78" height="78" decoding="async" data-fallback-src="assets/icons/placeholder.svg">
+          <div>
+            <h1 id="download-confirmation-title">Preparing extension details…</h1>
+            <p id="download-confirmation-description">Loading package information from the database.</p>
+          </div>
+        </div>
+
+        <dl class="download-confirmation-meta">
+          <div><dt>Version</dt><dd id="download-confirmation-version">—</dd></div>
+          <div><dt>Developer</dt><dd id="download-confirmation-developer">—</dd></div>
+          <div><dt>Package</dt><dd id="download-confirmation-package">ZIP/CRX</dd></div>
+          <div><dt>Downloads</dt><dd id="download-confirmation-downloads">—</dd></div>
+        </dl>
+
+        <div class="download-safety-note">
+          <strong>Before you continue</strong>
+          <p>The package will be requested from private storage through a short-lived secure link. Review the extension details and only install software you trust.</p>
+        </div>
+
+        <div class="download-confirmation-actions">
+          <a id="download-confirmation-back" class="button button-secondary" href="index.html">Cancel</a>
+          <button id="download-confirmation-continue" class="extension-install-button detail-install-button" type="button" data-install-id="" data-skip-interstitial="true" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+            <span>Continue to Download</span>
+          </button>
+        </div>
+        <p class="download-confirmation-policy">No advertisement click is required to continue. Ads, when enabled elsewhere on the site, are visually separated from download controls.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer compact-footer">
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year"></span> Extension Hub.</p>
+      <p><a href="privacy.html">Privacy & advertising</a></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data-service.js"></script>
+  <script src="js/ad-config.js"></script>
+  <script src="js/ad-system.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

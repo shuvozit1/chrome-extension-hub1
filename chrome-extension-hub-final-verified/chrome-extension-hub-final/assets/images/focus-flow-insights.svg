@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <rect width="1280" height="760" rx="34" fill="#f5f7fb"/><rect x="64" y="58" width="1152" height="646" rx="30" fill="#fff" stroke="#dbe3ef" stroke-width="2"/><text x="112" y="119" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#172033">Focus Insights</text>
+  <text x="112" y="194" font-family="Arial,sans-serif" font-size="18" fill="#667085">Your focus trend this week</text><rect x="112" y="230" width="720" height="366" rx="24" fill="#f8fafc"/>
+  <line x1="175" y1="530" x2="770" y2="530" stroke="#dbe3ef" stroke-width="2"/><line x1="175" y1="300" x2="175" y2="530" stroke="#dbe3ef" stroke-width="2"/>
+  <polyline points="205,470 292,414 380,441 468,365 556,389 644,315 732,340" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="205" cy="470" r="10" fill="#2563eb"/><circle cx="292" cy="414" r="10" fill="#2563eb"/><circle cx="380" cy="441" r="10" fill="#2563eb"/><circle cx="468" cy="365" r="10" fill="#2563eb"/><circle cx="556" cy="389" r="10" fill="#2563eb"/><circle cx="644" cy="315" r="10" fill="#2563eb"/><circle cx="732" cy="340" r="10" fill="#2563eb"/>
+  <rect x="872" y="230" width="280" height="168" rx="24" fill="#eff6ff"/><text x="906" y="279" font-family="Arial,sans-serif" font-size="17" fill="#667085">Weekly focus</text><text x="906" y="341" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#172033">9h 15m</text>
+  <rect x="872" y="428" width="280" height="168" rx="24" fill="#f5f3ff"/><text x="906" y="477" font-family="Arial,sans-serif" font-size="17" fill="#667085">Best streak</text><text x="906" y="539" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#172033">5 days</text>
+</svg>

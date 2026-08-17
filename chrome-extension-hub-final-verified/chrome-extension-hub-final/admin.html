@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Admin Dashboard — Extension Hub</title>
+  <link rel="icon" href="assets/icons/site-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" id="admin-skip-link" href="#admin-auth-gate">Skip to admin content</a>
+  <noscript><div class="noscript-banner" role="alert">JavaScript is required for Supabase authentication and admin management.</div></noscript>
+  <main class="admin-auth-gate" id="admin-auth-gate" aria-live="polite" tabindex="-1">
+    <div class="admin-gate-card">
+      <a class="brand admin-gate-brand" href="index.html" aria-label="Extension Hub home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8.2 3.5h7.6a1.7 1.7 0 0 1 1.7 1.7v2.3h1.3a2.7 2.7 0 1 1 0 5.4h-1.3v5.9a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7v-1.9H4.8a2.7 2.7 0 1 1 0-5.4h1.7V5.2a1.7 1.7 0 0 1 1.7-1.7Z"/></svg>
+        </span>
+        <span class="brand-copy"><strong>Extension Hub</strong><small>Admin Console</small></span>
+      </a>
+
+      <div class="admin-gate-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2m-11 0h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm6 4v3"/></svg>
+      </div>
+      <span class="admin-kicker">Protected area</span>
+      <h1 id="auth-gate-title">Checking secure admin session…</h1>
+      <p id="auth-gate-message">The dashboard unlocks only after Supabase Auth identifies the user and Postgres confirms that user in the protected admin table.</p>
+      <div class="admin-gate-status" id="admin-gate-status">
+        <span class="status-dot"></span>
+        <span>Checking Supabase Auth + database admin policy</span>
+      </div>
+      <form class="admin-login-form" id="admin-login-form" hidden>
+        <label><span>Admin email</span><input id="admin-login-email" type="email" autocomplete="username" required placeholder="admin@example.com"></label>
+        <label><span>Password</span><input id="admin-login-password" type="password" autocomplete="current-password" required minlength="8" placeholder="Your Supabase Auth password"></label>
+        <button class="button button-primary" type="submit">Sign in securely</button>
+      </form>
+      <div class="admin-gate-actions" id="admin-gate-actions" hidden>
+        <button class="button button-secondary" id="admin-preview-button" type="button">Preview public data</button>
+        <a class="button button-secondary" href="docs/database-setup.md">Database setup</a>
+      </div>
+      <p class="admin-gate-note">Passwords are sent directly to Supabase Auth. Browser code contains only a publishable project key; database RLS enforces admin permissions.</p>
+    </div>
+  </main>
+
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-sidebar-head">
+        <a class="brand brand-dark" href="index.html" aria-label="Extension Hub home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8.2 3.5h7.6a1.7 1.7 0 0 1 1.7 1.7v2.3h1.3a2.7 2.7 0 1 1 0 5.4h-1.3v5.9a1.7 1.7 0 0 1-1.7 1.7H8.2a1.7 1.7 0 0 1-1.7-1.7v-1.9H4.8a2.7 2.7 0 1 1 0-5.4h1.7V5.2a1.7 1.7 0 0 1 1.7-1.7Z"/></svg>
+          </span>
+          <span class="brand-copy"><strong>Extension Hub</strong><small>Admin Console</small></span>
+        </a>
+        <button class="admin-sidebar-close" id="admin-sidebar-close" type="button" aria-label="Close admin navigation">×</button>
+      </div>
+
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <button class="admin-nav-item is-active" type="button" data-admin-nav="overview" aria-current="page">
+          <span aria-hidden="true">◫</span><span>Overview</span>
+        </button>
+        <button class="admin-nav-item" type="button" data-admin-nav="extensions">
+          <span aria-hidden="true">⬡</span><span>Extensions</span>
+        </button>
+        <button class="admin-nav-item" type="button" data-admin-nav="add-extension">
+          <span aria-hidden="true">＋</span><span>Add Extension</span>
+        </button>
+        <button class="admin-nav-item" type="button" data-admin-nav="categories">
+          <span aria-hidden="true">▦</span><span>Categories</span>
+        </button>
+        <button class="admin-nav-item" type="button" data-admin-nav="settings">
+          <span aria-hidden="true">⚙</span><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <a href="index.html">← View public website</a>
+        <button id="admin-signout" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <button class="admin-sidebar-backdrop" id="admin-sidebar-backdrop" type="button" aria-label="Close admin navigation" tabindex="-1"></button>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <button class="admin-menu-button" id="admin-menu-button" type="button" aria-label="Open admin navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <div>
+          <span class="admin-topbar-label">Dashboard</span>
+          <strong id="admin-topbar-title">Overview</strong>
+        </div>
+        <div class="admin-topbar-actions">
+          <span class="admin-security-pill"><span></span>Supabase RLS guarded</span>
+          <div class="admin-avatar" aria-hidden="true">A</div>
+        </div>
+      </header>
+
+      <div class="admin-preview-banner" id="admin-preview-banner" hidden>
+        <strong>UI preview mode.</strong>
+        <span>This mode reads only public database rows. Privileged writes stay disabled until Supabase Auth + Postgres RLS authorize the account.</span>
+      </div>
+
+      <main class="admin-content" id="admin-main-content" tabindex="-1">
+        <section class="admin-section is-active" data-admin-section="overview" aria-labelledby="overview-title">
+          <div class="admin-page-heading">
+            <div>
+              <span class="admin-kicker">Overview</span>
+              <h1 id="overview-title">Store at a glance</h1>
+              <p>Monitor extension inventory and prepare for secure content management.</p>
+            </div>
+            <button class="button button-primary admin-primary-action" type="button" data-go-section="add-extension">Add extension</button>
+          </div>
+
+          <div class="admin-stat-grid" id="admin-stat-grid"></div>
+
+          <div class="admin-dashboard-grid">
+            <article class="admin-panel">
+              <div class="admin-panel-head">
+                <div><span class="admin-kicker">Inventory</span><h2>Recent extensions</h2></div>
+                <button class="admin-text-button" type="button" data-go-section="extensions">View all</button>
+              </div>
+              <div class="admin-recent-list" id="admin-recent-list"></div>
+            </article>
+
+            <article class="admin-panel admin-security-panel">
+              <div class="admin-panel-head"><div><span class="admin-kicker">Security</span><h2>Admin readiness</h2></div></div>
+              <ul class="admin-readiness-list">
+                <li class="is-ready"><span>✓</span><div><strong>No client-side password</strong><small>Credentials are never hard-coded in JavaScript.</small></div></li>
+                <li class="is-ready"><span>✓</span><div><strong>Verified Supabase session</strong><small>Supabase Auth identifies the user; Postgres RLS checks the active admin/editor role.</small></div></li>
+                <li class="is-ready"><span>✓</span><div><strong>Short-lived browser session</strong><small>Supabase Auth persists only in sessionStorage for this static admin client.</small></div></li>
+                <li class="is-ready"><span>✓</span><div><strong>Least-privilege storage</strong><small>Uploads enter a private quarantine bucket and are finalized only after server-side validation.</small></div></li>
+              </ul>
+              <a class="admin-security-link" href="docs/admin-authentication.md">Read security architecture →</a>
+            </article>
+          </div>
+        </section>
+
+        <section class="admin-section" data-admin-section="extensions" aria-labelledby="extensions-title" hidden>
+          <div class="admin-page-heading">
+            <div><span class="admin-kicker">Extensions</span><h1 id="extensions-title">Manage extensions</h1><p>Review current catalog entries. Edit and delete actions require backend authorization.</p></div>
+            <button class="button button-primary" type="button" data-go-section="add-extension">Add extension</button>
+          </div>
+
+          <article class="admin-panel admin-table-panel">
+            <div class="admin-table-toolbar">
+              <label class="admin-search-field">
+                <span class="sr-only">Search admin extension list</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+                <input id="admin-extension-search" type="search" placeholder="Search extensions…" autocomplete="off">
+              </label>
+              <span class="admin-table-count" id="admin-extension-count"></span>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Extension</th><th>Category</th><th>Version</th><th>Rating</th><th>Downloads</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody id="admin-extension-table-body"></tbody>
+              </table>
+            </div>
+            <div class="admin-mobile-extension-list" id="admin-mobile-extension-list"></div>
+          </article>
+        </section>
+
+        <section class="admin-section" data-admin-section="add-extension" aria-labelledby="add-extension-title" hidden>
+          <div class="admin-page-heading">
+            <div>
+              <span class="admin-kicker" id="extension-form-kicker">Add Extension</span>
+              <h1 id="add-extension-title">Create a catalog entry</h1>
+              <p id="extension-form-intro">Add metadata and files for a Chrome extension. Client checks improve UX; the Edge Function and Postgres constraints repeat security-critical validation before files or metadata are finalized.</p>
+            </div>
+            <button class="button button-secondary" id="extension-form-reset" type="button">New blank form</button>
+          </div>
+
+          <form class="admin-form" id="admin-add-extension-form" enctype="multipart/form-data" novalidate>
+            <input type="hidden" name="extensionId" id="extension-id">
+
+            <div class="admin-validation-summary" id="extension-validation-summary" role="alert" aria-live="assertive" hidden>
+              <strong>Please fix the highlighted fields.</strong>
+              <ul id="extension-validation-list"></ul>
+            </div>
+
+            <article class="admin-panel">
+              <div class="admin-panel-head">
+                <div><span class="admin-kicker">Basic information</span><h2>Extension details</h2></div>
+                <span class="admin-form-state" id="extension-form-mode">New draft</span>
+              </div>
+              <div class="admin-form-grid">
+                <label class="admin-field" data-field="name">
+                  <span>Extension name <em>*</em></span>
+                  <input type="text" name="name" id="extension-name" placeholder="e.g. Focus Flow" minlength="2" maxlength="80" autocomplete="off" required>
+                  <small>2–80 characters.</small>
+                  <span class="admin-field-error" data-error-for="name"></span>
+                </label>
+                <label class="admin-field" data-field="slug">
+                  <span>Slug <em>*</em></span>
+                  <input type="text" name="slug" id="extension-slug" placeholder="focus-flow" minlength="2" maxlength="80" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" autocomplete="off" required>
+                  <small>Lowercase letters, numbers and single hyphens only.</small>
+                  <span class="admin-field-error" data-error-for="slug"></span>
+                </label>
+                <label class="admin-field" data-field="version">
+                  <span>Version <em>*</em></span>
+                  <input type="text" name="version" id="extension-version" placeholder="e.g. 1.0.0" maxlength="40" autocomplete="off" required>
+                  <small>Semantic-style version such as 1.0.0 or 2.4.1-beta.1.</small>
+                  <span class="admin-field-error" data-error-for="version"></span>
+                </label>
+                <label class="admin-field" data-field="category">
+                  <span>Category <em>*</em></span>
+                  <select name="category" id="admin-category-select" required></select>
+                  <small>Must be selected from the approved category list.</small>
+                  <span class="admin-field-error" data-error-for="category"></span>
+                </label>
+                <label class="admin-field admin-field-full" data-field="description">
+                  <span>Short description <em>*</em></span>
+                  <textarea name="description" id="extension-description" rows="3" minlength="20" maxlength="160" placeholder="A concise 20–160 character extension summary" required></textarea>
+                  <small><span data-counter-for="description">0</span>/160 characters.</small>
+                  <span class="admin-field-error" data-error-for="description"></span>
+                </label>
+                <label class="admin-field admin-field-full" data-field="longDescription">
+                  <span>Full description <em>*</em></span>
+                  <textarea name="longDescription" id="extension-long-description" rows="8" minlength="80" maxlength="5000" placeholder="Explain what the extension does, who it is for, and how it helps." required></textarea>
+                  <small><span data-counter-for="longDescription">0</span>/5000 characters. Use plain text; rich HTML is not accepted by this frontend draft.</small>
+                  <span class="admin-field-error" data-error-for="longDescription"></span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="admin-panel-head"><div><span class="admin-kicker">Developer</span><h2>Publisher information</h2></div></div>
+              <div class="admin-form-grid">
+                <label class="admin-field" data-field="developerName">
+                  <span>Developer name <em>*</em></span>
+                  <input type="text" name="developerName" id="extension-developer-name" placeholder="Developer or studio name" minlength="2" maxlength="100" required>
+                  <span class="admin-field-error" data-error-for="developerName"></span>
+                </label>
+                <label class="admin-field" data-field="developerWebsite">
+                  <span>Developer website <em>*</em></span>
+                  <input type="url" name="developerWebsite" id="extension-developer-website" placeholder="https://example.com" maxlength="300" inputmode="url" required>
+                  <small>HTTPS is recommended; only http/https URLs are accepted.</small>
+                  <span class="admin-field-error" data-error-for="developerWebsite"></span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="admin-panel-head">
+                <div><span class="admin-kicker">Media & package</span><h2>Upload files</h2></div>
+                <span class="admin-form-state">Server re-validation required</span>
+              </div>
+              <div class="admin-upload-grid">
+                <div class="admin-upload-field" data-field="icon">
+                  <label for="extension-icon"><strong>Extension icon <em>*</em></strong><small>PNG, JPG or WEBP · max 2 MB. New entries require an icon.</small></label>
+                  <input type="file" name="icon" id="extension-icon" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp">
+                  <label class="admin-drop-zone" for="extension-icon"><span class="admin-upload-symbol">↑</span><span><strong>Choose icon</strong><small>Square artwork is recommended.</small></span></label>
+                  <div class="admin-file-preview" id="extension-icon-preview" hidden></div>
+                  <span class="admin-field-error" data-error-for="icon"></span>
+                </div>
+
+                <div class="admin-upload-field" data-field="screenshots">
+                  <label for="extension-screenshots"><strong>Screenshots</strong><small>PNG, JPG or WEBP · up to 6 files · max 5 MB each.</small></label>
+                  <input type="file" name="screenshots" id="extension-screenshots" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" multiple>
+                  <label class="admin-drop-zone" for="extension-screenshots"><span class="admin-upload-symbol">▧</span><span><strong>Choose screenshots</strong><small>Select multiple gallery images.</small></span></label>
+                  <div class="admin-screenshot-preview" id="extension-screenshot-preview" hidden></div>
+                  <span class="admin-field-error" data-error-for="screenshots"></span>
+                </div>
+
+                <div class="admin-upload-field admin-upload-field-full" data-field="packageFile">
+                  <label for="extension-package"><strong>ZIP / CRX package <em>*</em></strong><small>Only .zip or .crx · max 50 MB. New entries require a package file.</small></label>
+                  <input type="file" name="packageFile" id="extension-package" accept=".zip,.crx,application/zip,application/x-zip-compressed,application/x-chrome-extension">
+                  <label class="admin-drop-zone admin-drop-zone-package" for="extension-package"><span class="admin-upload-symbol">⬡</span><span><strong>Choose extension package</strong><small>The server validates file signatures and does not trust filename or browser MIME.</small></span></label>
+                  <div class="admin-selected-file" id="extension-package-preview" hidden></div>
+                  <span class="admin-field-error" data-error-for="packageFile"></span>
+                </div>
+              </div>
+              <div class="admin-security-note">
+                <strong>Upload security boundary</strong>
+                <p>Client validation is convenience only. Files upload to a private per-user quarantine path; the Edge Function verifies size, role, extension and magic bytes before moving them to final storage. Postgres constraints and RLS independently protect metadata writes.</p>
+              </div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="admin-panel-head"><div><span class="admin-kicker">Features</span><h2>Key features</h2></div></div>
+              <div class="admin-form-grid">
+                <label class="admin-field admin-field-full" data-field="features">
+                  <span>Features <em>*</em></span>
+                  <textarea name="features" id="extension-features" rows="7" maxlength="2000" placeholder="One feature per line&#10;Block distracting websites&#10;Create timed focus sessions" required></textarea>
+                  <small>One feature per line. 1–12 non-empty features, up to 120 characters each.</small>
+                  <span class="admin-field-error" data-error-for="features"></span>
+                </label>
+              </div>
+            </article>
+
+            <article class="admin-panel">
+              <div class="admin-panel-head"><div><span class="admin-kicker">SEO</span><h2>Search metadata</h2></div></div>
+              <div class="admin-form-grid">
+                <label class="admin-field" data-field="seoTitle">
+                  <span>SEO title</span>
+                  <input type="text" name="seoTitle" id="extension-seo-title" maxlength="60" placeholder="Focus Flow Chrome Extension">
+                  <small><span data-counter-for="seoTitle">0</span>/60 characters. Blank can fall back to the extension name.</small>
+                  <span class="admin-field-error" data-error-for="seoTitle"></span>
+                </label>
+                <label class="admin-field" data-field="seoKeywords">
+                  <span>SEO keywords</span>
+                  <input type="text" name="seoKeywords" id="extension-seo-keywords" maxlength="300" placeholder="focus, productivity, pomodoro">
+                  <small>Comma-separated; keep them relevant to the listing.</small>
+                  <span class="admin-field-error" data-error-for="seoKeywords"></span>
+                </label>
+                <label class="admin-field admin-field-full" data-field="seoDescription">
+                  <span>SEO description</span>
+                  <textarea name="seoDescription" id="extension-seo-description" rows="3" maxlength="160" placeholder="A search-friendly summary for this extension."></textarea>
+                  <small><span data-counter-for="seoDescription">0</span>/160 characters. Blank can fall back to the short description.</small>
+                  <span class="admin-field-error" data-error-for="seoDescription"></span>
+                </label>
+              </div>
+            </article>
+
+            <div class="admin-form-actions admin-form-actions-sticky">
+              <span id="extension-save-note">Validate the draft here; create/update requires an active admin/editor session, RLS authorization, quarantine storage and server-side file validation.</span>
+              <div class="admin-form-button-group">
+                <button class="button button-secondary" id="extension-validate-button" type="button">Validate draft</button>
+                <button class="button button-primary" id="extension-save-button" type="submit" data-requires-backend>Save extension</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="admin-section" data-admin-section="categories" aria-labelledby="categories-admin-title" hidden>
+          <div class="admin-page-heading">
+            <div><span class="admin-kicker">Categories</span><h1 id="categories-admin-title">Category overview</h1><p>Review database-backed category usage. Structural category changes are intentionally handled through the secured database workflow.</p></div>
+          </div>
+          <div class="admin-category-grid" id="admin-category-grid"></div>
+        </section>
+
+        <section class="admin-section" data-admin-section="settings" aria-labelledby="settings-title" hidden>
+          <div class="admin-page-heading">
+            <div><span class="admin-kicker">Settings</span><h1 id="settings-title">Store settings</h1><p>Manage the database-backed site name, support contact and public description.</p></div>
+          </div>
+          <form class="admin-form" id="admin-settings-form">
+            <article class="admin-panel">
+              <div class="admin-panel-head"><div><span class="admin-kicker">General</span><h2>Site information</h2></div><span class="admin-form-state">Admin only</span></div>
+              <div class="admin-form-grid">
+                <label class="admin-field"><span>Site name</span><input type="text" name="siteName" value="Extension Hub" minlength="2" maxlength="100" required></label>
+                <label class="admin-field"><span>Support email</span><input type="email" name="supportEmail" placeholder="support@example.com" maxlength="254"></label>
+                <label class="admin-field admin-field-full"><span>Site description</span><textarea name="siteDescription" rows="4" minlength="10" maxlength="500" required>Discover useful Chrome extensions through a clean, modern catalog.</textarea></label>
+              </div>
+            </article>
+            <div class="admin-form-actions"><span>Settings are saved only for an authenticated active admin role and remain protected by RLS.</span><button class="button button-primary" type="submit" data-requires-backend data-admin-only>Save settings</button></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/data-service.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin-api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

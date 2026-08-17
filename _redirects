@@ -1,0 +1,6 @@
+# Netlify clean URL rewrites
+/extensions/*   /extension.html   200
+/privacy        /privacy.html     200
+/privacy/       /privacy.html     200
+/admin          /admin.html       200
+/download       /download.html    200
